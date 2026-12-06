@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="apple-mobile-web-app-title" content="Nómina">
+<title>Estimador de nómina</title>
+<style>
+/* Idea: herramienta de trabajo en una columna; resumen arriba, detalle plegable debajo. Tinta azul marino, acento azul y verde solo para importes. */
+:root{--bg:#eef1f6;--c:#fff;--t:#111a2b;--m:#5d6879;--a:#e0152f;--ah:#bf0f27;--k:#2a2e36;--on:#fff;--l:#e1e6ee;--f:#f5f7fb;--g:#0b7a43;--hb:#0c6b3c;--ht:#fff;--hc:rgba(255,255,255,.16);--neg:#c23030;--wb:#fff4d6;--wt:#614400;--sh:0 1px 2px rgba(17,26,43,.06),0 4px 14px rgba(17,26,43,.05)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1018;--c:#141b27;--t:#eef2f8;--m:#98a3b5;--a:#ff6577;--ah:#ff8696;--k:#2a2e36;--on:#2a0610;--l:#242e3d;--f:#0f1520;--g:#4cd08a;--hb:#103a28;--ht:#7ae8ac;--hc:rgba(122,232,172,.14);--neg:#ff7b7b;--wb:#3a2f0c;--wt:#f3dc93;--sh:none}}
+:root[data-theme="dark"]{--bg:#0b1018;--c:#141b27;--t:#eef2f8;--m:#98a3b5;--a:#ff6577;--ah:#ff8696;--k:#2a2e36;--on:#2a0610;--l:#242e3d;--f:#0f1520;--g:#4cd08a;--hb:#103a28;--ht:#7ae8ac;--hc:rgba(122,232,172,.14);--neg:#ff7b7b;--wb:#3a2f0c;--wt:#f3dc93;--sh:none;color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--t);font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;padding:max(16px,env(safe-area-inset-top)) 16px 48px;font-variant-numeric:tabular-nums}
+.w{max-width:600px;margin:auto;display:flex;flex-direction:column;gap:12px}
+.top{display:flex;align-items:center;gap:12px;padding:4px 2px 6px}
+.logo{flex:none;width:42px;height:42px;border-radius:12px;background:var(--k);display:grid;place-items:center}
+.logo svg{width:32px;height:32px;display:block}
+h1{font-size:19px;line-height:1.2;margin:0;font-weight:650;letter-spacing:-.01em;text-wrap:balance}
+.sub{margin:2px 0 0;font-size:12.5px;color:var(--m)}
+.tag{margin-left:auto;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--m);border:1px solid var(--l);border-radius:99px;padding:3px 9px;white-space:nowrap}
+.card{background:var(--c);border-radius:14px;padding:16px;box-shadow:var(--sh)}
+.card>h2,.hd{font-size:12px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--m);margin:0 0 12px}
+label{display:block;font-size:12.5px;font-weight:550;color:var(--m);margin:0 0 5px}
+.fld{margin-top:12px}.fld:first-child{margin-top:0}
+input,select,textarea{width:100%;font:16px/1.3 inherit;padding:10px 11px;border-radius:9px;border:1px solid var(--l);background:var(--f);color:var(--t);min-height:42px}
+input[type=month]{display:block;min-width:0;max-width:100%;box-sizing:border-box;-webkit-appearance:none;appearance:none;text-align:left}
+input:focus,select:focus,textarea:focus,button:focus-visible,summary:focus-visible{outline:2px solid var(--a);outline-offset:1px}
+textarea{height:120px;font:12.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;resize:vertical}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media(max-width:420px){.g3{grid-template-columns:1fr 1fr}}
+.hint{font-size:12px;color:var(--m);margin:6px 0 0}
+button{font:inherit;font-weight:550;border:0;border-radius:9px;padding:9px 12px;background:var(--l);color:var(--t);cursor:pointer;min-height:40px}
+button.p{background:var(--a);color:var(--on);width:100%;font-weight:650;margin-top:16px;min-height:48px;font-size:16px}
+button.p:active{background:var(--ah)}
+button.sec{width:100%;margin-top:8px;background:var(--f);border:1px dashed var(--l);color:var(--a)}
+details>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;font-weight:600}
+details>summary::-webkit-details-marker{display:none}
+details>summary::after{content:"";flex:none;margin-left:auto;width:7px;height:7px;border-right:2px solid var(--m);border-bottom:2px solid var(--m);transform:rotate(45deg) translateY(-2px);transition:transform .15s}
+details[open]>summary::after{transform:rotate(-135deg) translateY(-1px)}
+details.more{margin-top:14px;border-top:1px solid var(--l);padding-top:12px}
+details.more>summary{font-size:13px;color:var(--m);font-weight:600}
+details.more>div{margin-top:12px}
+.sum{display:flex;align-items:baseline;gap:10px;width:100%}.sum .v{margin-left:auto;font-weight:650;white-space:nowrap}
+.res{display:flex;flex-direction:column;gap:12px}
+.hero{background:var(--hb);color:var(--ht);border-radius:16px;padding:18px 18px 16px}
+.hero .k{font-size:12px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
+.hero .big{font-size:38px;line-height:1.1;font-weight:700;letter-spacing:-.02em;margin:4px 0 10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:12px;font-weight:600;background:var(--hc);border-radius:99px;padding:3px 10px}
+.hero .cmp{margin-top:10px;font-size:13px;opacity:.9}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--l);font-size:14.5px}
+.row:last-child{border-bottom:0}
+.row span:last-child{white-space:nowrap}
+.row.tot{font-weight:650;border-top:1px solid var(--t);border-bottom:0;margin-top:2px}
+.row.sub2 span:first-child{color:var(--m)}
+.neg{color:var(--neg)}
+.neto{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;padding-top:10px;border-top:1px solid var(--hc);font-size:14px}.neto b{font-size:22px;font-weight:700}
+.dsum{color:var(--neg);font-weight:700}
+.m{color:var(--m);font-size:12.5px}
+.bd{margin-top:10px}
+.li{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;width:100%;margin:0;padding:10px 0;border-radius:0;background:transparent;border-bottom:1px solid var(--l);text-align:left;font-weight:400;min-height:0}
+.li:last-of-type{border-bottom:0}
+.li>span:last-child{white-space:nowrap;flex:none}.li b{font-weight:650}.li .m{display:block;margin-top:2px}
+.pill{display:inline-block;font-size:11px;font-weight:650;border-radius:99px;padding:1px 8px;margin-left:6px;background:var(--f);border:1px solid var(--l);color:var(--m);vertical-align:1px}
+.pill.ext{color:var(--a);border-color:var(--a)}
+.warn{background:var(--wb);color:var(--wt);border-radius:11px;padding:11px 13px;font-size:13px}
+.stay{margin-top:10px}
+.foot{font-size:12px;color:var(--m);padding:0 4px}
+.foot details summary{font-size:12px;font-weight:600;color:var(--m)}
+.foot p{margin:8px 0 0}
+</style></head><body><div class="w">
+
+<header class="top">
+<div class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M3.500 28.500C6.500 27.800 9 26 11.200 23.200" stroke="#ff4a5f" stroke-width="2" stroke-linecap="round" opacity=".95"/><path d="M6.500 29.500C8.800 29 10.800 27.800 12.600 26" stroke="#ff4a5f" stroke-width="1.400" stroke-linecap="round" opacity=".55"/><g transform="translate(19 13) rotate(45) scale(.74) translate(-16 -16)" fill="#fff"><path d="M16 1.800C17.800 1.800 18.600 4.600 18.600 8V24.200L16 30L13.400 24.200V8C13.400 4.600 14.200 1.800 16 1.800Z"/><path d="M18.600 11.500 30 20.200V23.200L18.600 19.600Z"/><path d="M13.400 11.500 2 20.200V23.200L13.400 19.600Z"/><path d="M18.600 23.400 23.600 27.600V29.400L18.200 27Z"/><path d="M13.400 23.400 8.400 27.600V29.400L13.800 27Z"/></g></svg></div>
+<div><h1>Estimador de nómina</h1><p class="sub">Pilotos · bruto mensual</p></div>
+<span class="tag">Estimación</span>
+</header>
+
+<section class="card">
+<h2>1 · Programación</h2>
+<div class="fld"><label for="mes">Nómina del mes</label><input type="month" id="mes"></div>
+<div class="fld"><label for="txt" id="lblprog">Etapas (Hora UTC) de la programación</label>
+<textarea id="txt" placeholder="Pegar aquí el apartado «Etapas (Hora UTC)» del PDF"></textarea>
+<p class="hint">Vale cualquier orden de copiado. La nómina de un mes incluye las variables del mes anterior.</p></div>
+<details class="more"><summary>Añadir un vuelo a mano</summary><div>
+<div class="g2"><div><label for="mf">Fecha de salida (UTC)</label><input type="date" id="mf"></div><div><label for="mo">Origen</label><input id="mo" placeholder="MAD" maxlength="3" style="text-transform:uppercase"></div></div>
+<div class="g2 fld"><div><label for="mh1">Salida UTC</label><input type="time" id="mh1"></div><div><label for="md">Destino</label><input id="md" placeholder="MEX" maxlength="3" style="text-transform:uppercase"></div></div>
+<div class="fld"><label for="mh2">Llegada UTC</label><input type="time" id="mh2"></div>
+<button class="sec" id="madd" type="button">Añadir vuelo</button></div></details>
+</section>
+
+<section class="card">
+<h2>2 · Otras actividades del mes</h2>
+<div class="g3">
+<div><label for="sim">Simulador (sesiones)</label><input id="sim" type="number" inputmode="numeric" min="0" value="0"></div>
+<div><label for="cur">Curso o comisión (días)</label><input id="cur" type="number" inputmode="numeric" min="0" value="0"></div>
+<div><label for="imc">Imaginarias (días)</label><input id="imc" type="number" inputmode="numeric" min="0" value="0"></div>
+<div><label for="vac">Vacaciones (días)</label><input id="vac" type="number" inputmode="numeric" min="0" value="0"></div>
+<div><label for="dpa">DPA (días)</label><input id="dpa" type="number" inputmode="numeric" min="0" value="0"></div>
+<div><label for="otros">Otros ingresos (€)</label><input id="otros" type="number" inputmode="decimal" value="0"></div>
+</div>
+<details class="more"><summary>Qué cuenta en cada casilla</summary><div class="m">
+<p style="margin:0 0 6px"><b>Simulador:</b> una dieta nacional por sesión como alumno, también en Madrid (art. 115). No contar los vuelos.</p>
+<p style="margin:0 0 6px"><b>Curso o comisión:</b> cursos como alumno, comisiones de servicio u otra actividad asignada, sin simulador. Cada día suma 2,53 h atípicas y 6 h de actividad.</p>
+<p style="margin:0 0 6px"><b>Imaginarias:</b> días de imaginaria fuera de los locales de la compañía (2,53 h atípicas más el plus).</p>
+<p style="margin:0"><b>Vacaciones:</b> se pagan con la media de horas de los 12 meses anteriores (art. 117).</p></div></details>
+<details class="more"><summary>Curso o destacamento fuera de Madrid</summary><div>
+<div id="stays"></div>
+<button class="sec" id="addstay" type="button">Añadir periodo fuera de Madrid</button>
+<p class="hint">Primer y último día fuera de casa, aunque cruce de mes. Cada día cuenta una dieta. Los días de simulador se anotan arriba: llevan una dieta nacional más.</p></div></details>
+<details class="more"><summary>Vacaciones, e-learning y ajustes</summary><div>
+<div class="g2"><div><label for="vmed">Horas medias al mes (último año)</label><input id="vmed" type="number" inputmode="decimal" value="90"></div>
+<div><label for="elh">E-learning: horas de más</label><input id="elh" type="number" inputmode="decimal" value="0"></div></div>
+<p class="hint">Sin dato, dejar 90 h. El e-learning cuenta las horas pasadas las 16 h del año (40 €/h); las bolsas fijas se añaden solas.</p>
+<div class="g2 fld"><div><label for="aext">Dietas internacionales ±</label><input id="aext" type="number" inputmode="numeric" value="0"></div>
+<div><label for="anac">Dietas nacionales ±</label><input id="anac" type="number" inputmode="numeric" value="0"></div></div></div></details>
+<div class="g2 fld"><div><label for="irpf">Retención IRPF del mes (%)</label><input id="irpf" type="number" inputmode="decimal" step="0.01" placeholder="p. ej. 28,44" value=""></div>
+<div><label for="espv" id="lblesp">Billetes (€)</label><input id="espv" type="text" inputmode="decimal" placeholder="414,63 414,63 …" value=""></div></div>
+<p class="hint">El porcentaje de IRPF figura en la nómina anterior y cambia cada mes. Billetes: importes de valoración, uno tras otro (se suman). Para repetidos, escribe 4x414,63. Salen en la nómina dos meses después del vuelo.</p>
+<button class="p" id="go" type="button">Calcular</button>
+</section>
+
+<div id="out" class="res"></div>
+
+<details class="card"><summary><span>Perfil y tablas</span></summary>
+<div class="bd">
+<div class="g2"><div><label for="func">Función</label><select id="func"><option value="p">Copiloto</option><option value="c">Comandante</option></select></div>
+<div><label for="nivel">Nivel</label><select id="nivel"></select></div></div>
+<div class="g2 fld"><div><label for="trien">Trienios</label><input id="trien" type="number" inputmode="numeric" value="0"></div>
+<div><label for="flex">Salario flexible (€/mes)</label><input id="flex" type="number" inputmode="decimal" step="0.01" value="48.98"></div></div>
+<p class="hint">Flexible: suma de seguro médico, acciones, renting, guardería… Sin salario flexible, 0.</p>
+<div class="g2 fld"><div><label for="pagas">Pagas</label><select id="pagas"><option value="auto">Automático (12 desde 2027)</option><option value="15">15 pagas</option><option value="12">12 pagas</option></select></div>
+<div><label for="extra">Paga del mes</label><select id="extra"><option value="n">Ninguna</option><option value="e">Extra aparte</option><option value="c">Cierre aparte</option><option value="g">Extra dentro de la mensual</option></select></div></div>
+<div class="g2 fld"><div><label for="fx">USD → EUR</label><input id="fx" type="number" step="0.0001" value="0.8742"></div>
+<div><label for="rev">Subida de tablas (%)</label><input id="rev" type="number" step="0.1" value="0"></div></div>
+<div class="fld"><label for="rec">Recogida en casa</label><select id="rec"><option value="1">Renuncia (cobra la indemnización)</option><option value="0">Con recogida (sin indemnización)</option></select></div>
+<div class="g2 fld"><div><label for="grupo">Grupo comandante</label><select id="grupo"><option value="1">1</option><option value="2">2</option></select></div>
+<div><label for="senior">Senior</label><select id="senior"><option value="0">No</option><option value="1">Sí</option></select></div></div>
+<div class="fld"><label for="realb">Bruto real de la nómina (para comparar)</label><input id="realb" type="number" inputmode="decimal" step="0.01" placeholder="Opcional"></div>
+</div></details>
+
+<div class="foot"><details><summary>Cómo se calcula y cuánto fiarse</summary>
+<p>Se usan las tablas del convenio y el tiempo de baremo de cada trayecto. El convenio no publica estos tiempos: las rutas conocidas vienen de informes reales y el resto se estima con el tiempo de bloque ×1,045.</p>
+<p>Horas de vuelo, nocturnas, atípicas y dietas se deducen de la programación con reglas aproximadas; el error típico es de unos ±20 € al mes. Los cambios posteriores a la publicación (vuelos cancelados o cambiados, retrasos) no se pueden prever.</p>
+<p>Con 12 pagas, la prorrata (×15/12) es una hipótesis pendiente de confirmar con la primera nómina de 2027.</p>
+<p>Los datos se procesan en el dispositivo. Herramienta independiente, sin vinculación con ninguna compañía. </p></details></div>
+</div>
+<script>
+// ===== MOTOR (sin DOM) =====
+const NIV=['1D','1C','1B','1A','1','2','3','4','5','6','7','8','9','10','11.2','11.1'];
+const T={
+G:[4641.82,4352.41,4081.01,3775.30,3466.26,3140.65,2811.00,2477.20,1904.37,1678.05,1437.15,1107.22,853.56,690.65,492.96,202.77],
+atip:[61.08,57.27,53.70,49.68,45.61,41.32,36.99,32.59,25.06,22.08,18.91,14.57,11.23,9.09,6.49,2.67],
+adic:[56.66,53.13,49.86,46.08,42.34,38.36,34.32,30.23,23.25,20.36,17.38,14.41,11.12,9.23,7.13,2.63],
+al1:[29.66,27.80,26.07,24.12,22.14,20.06,17.96,15.83,12.17,10.72,9.18,7.08,5.45,4.41,3.15,1.30],
+al2:[34.86,32.67,30.62,28.34,26.02,23.57,21.14,18.60,14.30,12.49,10.69,8.83,6.81,5.55,3.48,1.63],
+gc:[2889.48,2709.30,2540.38,2350.13,2157.70,1955.01,1749.82,1542.03,1185.48,1044.53,894.61,392.07,298.90,123.59,61.52,55.03],
+base:[7005.58,6659.45,6334.95,5969.44,5599.88,5210.57,4816.38,4417.23,3732.31,3461.64,3173.60,2779.08,1535.43,658.64,0,0]};
+const SUELDO=1216.94,PRIMA_COP=167.78,SENIOR=324.30,PRIMA_CMD=[2751.68,2974.83],PROD_CMD=918.32;
+const prodCop=i=>i<=12?648.26:i===13?449.19:i===14?273.14:90.13;
+const fSol=i=>i<=11?32.20:i===12?24.18:i===13?10.36:2.98;
+const DN=139.08,DE_USD=179.17,DE_MIN=122.55,RECOG=239.53,CES_C=1179.96,CES_P=807.35;
+const EX={extFull:91.35,extPart:66.11,nacFull:53.34,nacPart:36.06};
+const CAP=5101.20,FLEX=48.98,COT_FONDOS=212.85,ESP_COT=17.47;
+const VAC={h:3.0,a:0.267,al:3.7}; // por día de vacaciones (sep 2,85 h; jul 3,10 h)
+// baremo (horas de cobro) por trayecto, tomado de tus informes de septiembre y octubre
+const BAREMO={"ATH-MAD":3.91,"BOG-MAD":9.91,"BOS-MAD":7.11,"EZE-MAD":12.3,"GIG-MAD":9.98,"JFK-MAD":7.45,"LAX-MAD":11.55,"LHR-MAD":2.44,"LIM-MAD":11.66,"LIN-MAD":2.34,"MAD-ATH":3.47,"MAD-BOG":10.68,"MAD-BOS":8.45,"MAD-EZE":13.11,"MAD-GIG":10.55,"MAD-JFK":8.89,"MAD-LAX":12.9,"MAD-LHR":2.43,"MAD-LIM":12.21,"MAD-MEX":12.88,"MAD-MXP":2.21,"MAD-SCL":13.9,"MAD-SDR":1.13,"MAD-SJU":8.98,"MAD-UIO":11.36,"MEX-MAD":11.25,"SCL-GIG":4.11,"SCL-MAD":13.13,"SDR-MAD":1.13,"SJU-MAD":8.13,"UIO-MAD":10.76,"AMS-MAD":2.54,"ARN-MAD":4.06,"BCN-MAD":1.35,"BIO-MAD":1.15,"BRU-MAD":2.35,"BUD-MAD":3.29,"CAG-MAD":2.19,"CDG-MAD":2.15,"DBV-MAD":3.15,"DSS-MAD":4.33,"DUS-MAD":2.59,"EAS-MAD":1.1,"FCO-MAD":2.47,"FLR-MAD":2.42,"FNC-MAD":2.35,"FRA-MAD":2.62,"GVA-MAD":2.01,"HAM-MAD":3.08,"LCG-MAD":1.24,"LIS-MAD":1.39,"MAD-AMS":2.59,"MAD-ARN":3.85,"MAD-BCN":1.26,"MAD-BIO":1.03,"MAD-BRU":2.31,"MAD-BUD":3.07,"MAD-CAG":2.12,"MAD-CDG":2.07,"MAD-DBV":2.91,"MAD-DSS":4.75,"MAD-DUS":2.6,"MAD-EAS":1.09,"MAD-FCO":2.35,"MAD-FLR":2.3,"MAD-FNC":2.45,"MAD-FRA":2.78,"MAD-GVA":1.87,"MAD-HAM":3.0,"MAD-LCG":1.27,"MAD-LIN":2.1,"MAD-LIS":1.38,"MAD-MUC":2.55,"MAD-NCE":1.87,"MAD-OLB":1.98,"MAD-ORY":1.95,"MAD-OSL":3.63,"MAD-PDL":3.36,"MAD-REC":8.55,"MAD-SDQ":9.13,"MAD-SVQ":1.15,"MAD-VCE":2.46,"MAD-VGO":1.24,"MAD-VIE":2.93,"MAD-ZAG":2.71,"MAD-ZRH":2.25,"MUC-MAD":2.83,"MXP-MAD":2.48,"NCE-MAD":2.16,"OLB-MAD":2.21,"ORY-MAD":2.01,"OSL-MAD":3.83,"OVD-MAD":1.18,"PDL-MAD":3.06,"REC-MAD":7.96,"SDQ-MAD":8.48,"SVQ-MAD":1.1,"VCE-MAD":2.59,"VGO-MAD":1.2,"VIE-MAD":3.07,"ZAG-MAD":2.89,"ZRH-MAD":2.33};
+const TZ={MAD:'Europe/Madrid',BCN:'Europe/Madrid',MEX:'America/Mexico_City',CUN:'America/Cancun',SCL:'America/Santiago',GIG:'America/Sao_Paulo',GRU:'America/Sao_Paulo',LIM:'America/Lima',EZE:'America/Argentina/Buenos_Aires',BOG:'America/Bogota',UIO:'America/Guayaquil',PTY:'America/Panama',SJO:'America/Costa_Rica',GUA:'America/Guatemala',SAL:'America/El_Salvador',MIA:'America/New_York',JFK:'America/New_York',BOS:'America/New_York',IAD:'America/New_York',MCO:'America/New_York',ORD:'America/Chicago',DFW:'America/Chicago',LAX:'America/Los_Angeles',SFO:'America/Los_Angeles',SJU:'America/Puerto_Rico',SDQ:'America/Santo_Domingo',HAV:'America/Havana',MVD:'America/Montevideo',ASU:'America/Asuncion',CCS:'America/Caracas',NRT:'Asia/Tokyo',HND:'Asia/Tokyo',LHR:'Europe/London'};
+'LGW LTN STN MAN EDI GLA BHX DUB ORK SNN LIS OPO FAO FNC PDL'.split(' ').forEach(a=>TZ[a]=/DUB|ORK|SNN|LGW|LTN|STN|LHR|MAN|EDI|GLA|BHX/.test(a)?'Europe/London':(/FNC|PDL/.test(a)?'Atlantic/Madeira':'Europe/Lisbon'));
+TZ.PDL='Atlantic/Azores';
+'CDG ORY AMS BRU FRA MUC DUS HAM BER TXL CGN STR ZRH GVA BSL VIE PRG WAW BUD FCO CIA MXP LIN VCE NAP BLQ FLR PSA TRN CTA PMO ATH SKG CPH ARN OSL HEL NCE LYS MRS TLS BOD NTE LUX DBV SPU ZAG TUN ALG CMN RAK TNG AGA RBA'.split(' ').forEach(a=>TZ[a]='Europe/Paris');
+'IST SAW TLV AMM CAI DXB DOH RUH JED'.split(' ').forEach(a=>TZ[a]=a==='IST'||a==='SAW'?'Europe/Istanbul':a==='TLV'?'Asia/Jerusalem':a==='AMM'?'Asia/Amman':a==='CAI'?'Africa/Cairo':a==='DXB'?'Asia/Dubai':a==='DOH'?'Asia/Qatar':'Asia/Riyadh');
+'LPA TFN TFS ACE FUE SPC GMZ VDE'.split(' ').forEach(a=>TZ[a]='Atlantic/Canary');
+Object.assign(TZ,{YYZ:'America/Toronto',YUL:'America/Toronto',MEX:'America/Mexico_City',PUJ:'America/Santo_Domingo',BZE:'America/Belize',MGA:'America/Managua',TGU:'America/Tegucigalpa',LPB:'America/La_Paz',VVI:'America/La_Paz',CUR:'America/Curacao',AUA:'America/Aruba',CCS:'America/Caracas',BSB:'America/Sao_Paulo',GIG:'America/Sao_Paulo',CNF:'America/Sao_Paulo',FOR:'America/Fortaleza',REC:'America/Recife',SSA:'America/Bahia',LOS:'Africa/Lagos',ACC:'Africa/Accra',DKR:'Africa/Dakar',JNB:'Africa/Johannesburg',MNL:'Asia/Manila',ICN:'Asia/Seoul',PEK:'Asia/Shanghai',PVG:'Asia/Shanghai',SIN:'Asia/Singapore',BKK:'Asia/Bangkok',DEL:'Asia/Kolkata',BOM:'Asia/Kolkata',MAD:'Europe/Madrid'});
+// aeropuertos españoles (dietas nacionales)
+const SPAIN=new Set('MAD BCN VLC AGP SVQ BIO PMI IBZ MAH ALC SCQ OVD LCG VGO GRX XRY RMU SDR ZAZ VLL PNA GRO REU LEI SLM EAS LPA TFN TFS ACE FUE SPC GMZ VDE ODB BJZ MLN CEU HSK ABC LEN VIT RJL'.split(' '));
+const _f={};
+function offMin(tz,ms){
+ const f=_f[tz]||(_f[tz]=new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}));
+ const p={};f.formatToParts(new Date(ms)).forEach(x=>p[x.type]=x.value);
+ return (Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute,+p.second)-Math.floor(ms/1000)*1000)/60000;
+}
+const tzOf=a=>TZ[a]||'UTC';
+// instante UTC -> {dia (nº de día local), h (horas desde las 00:00 local)}
+function loc(a,ms){const l=ms+offMin(tzOf(a),ms)*60000;return {day:Math.floor(l/864e5),h:(l-Math.floor(l/864e5)*864e5)/3.6e6}}
+
+const WD={LUN:1,MAR:2,MIE:3,'MIÉ':3,JUE:4,VIE:5,SAB:6,'SÁB':6,DOM:0};
+// Lector tolerante: no depende de saltos de línea ni de espacios; ignora cualquier palabra suelta (FO-T, LAYOVER, EXT…)
+function parseEtapas(text,y,m){
+ const tk=[];String(text).toUpperCase().split(/\r?\n/).forEach((ln,li)=>ln.replace(/[ \t,;|]+/g,' ').split(/\s+/).filter(Boolean).forEach(t=>tk.push({t,li})));
+ const isT=s=>/^\d{4}$/.test(s)&&(+s.slice(0,2))<24&&(+s.slice(2))<60,isA=s=>/^[A-Z]{3}$/.test(s);
+ const marks=[],legsAll=[];
+ for(let i=0;i<tk.length;){
+  const t=tk[i].t;
+  if(/^\d{1,2}$/.test(t)&&+t>=1&&+t<=31&&tk[i+1]&&tk[i+1].t in WD&&!(tk[i+4]&&isA(tk[i+1].t)&&isT(tk[i+2].t)&&isA(tk[i+3].t)&&isT(tk[i+4].t)&&!(tk[i+5]&&isA(tk[i+5].t)))){marks.push({d:+t,w:WD[tk[i+1].t],pos:i,legs:[]});i+=2;continue}
+  if(tk[i+4]&&/^\d{1,4}[A-Z]?$/.test(t)&&isA(tk[i+1].t)&&isT(tk[i+2].t)&&isA(tk[i+3].t)&&isT(tk[i+4].t)){legsAll.push({fl:t,o:tk[i+1].t,dh:tk[i+2].t,d:tk[i+3].t,ah:tk[i+4].t,pos:i,li:tk[i].li,pax:!!(tk[i-1]&&tk[i-1].t==='DH')});i+=5;continue}
+  i++;
+ }
+ let days=[];
+ {// bloques: una tanda de días seguida de sus etapas (el PDF puede copiarlas por columnas)
+  const items=[...marks.map(x=>({k:'m',x,pos:x.pos})),...legsAll.map(x=>({k:'l',x,pos:x.pos}))].sort((p,q)=>p.pos-q.pos);
+  const blocks=[];let cur=null;
+  for(const it of items){
+   if(it.k==='m'){if(!cur||cur.legs.length)blocks.push(cur={marks:[],legs:[]});cur.marks.push(it.x)}
+   else{if(!cur)blocks.push(cur={marks:[],legs:[]});cur.legs.push(it.x)}
+  }
+  for(const B of blocks){
+   const D=B.marks.length;if(!D){continue}
+   const rows=B.marks;const first=B.legs.slice(0,D);
+   first.forEach((l,i)=>rows[i].legs.push(l));
+   let r=-1;
+   for(const l of B.legs.slice(D)){
+    let at=-1;
+    for(let i=r+1;i<D;i++){const last=rows[i].legs[rows[i].legs.length-1];if(last&&last.d===l.o){at=i;break}}
+    if(at<0){r=-1;for(let i=0;i<D;i++){const last=rows[i].legs[rows[i].legs.length-1];if(last&&last.d===l.o){at=i;break}}}
+    if(at<0)at=D===1?0:Math.max(r,0);
+    rows[at].legs.push(l);r=at;
+   }
+   days.push(...rows);
+  }
+ }
+ const legs=[],bad=[],seen=new Set(),hm=s=>(+s.slice(0,2))*3.6e6+(+s.slice(2))*6e4;
+ for(const D of days){
+  let base=null;
+  for(const mm of [m,m-1,m+1]){const t=Date.UTC(y,mm-1,D.d);if(new Date(t).getUTCDay()===D.w){base=t;break}}
+  if(base===null){if(D.legs.length)bad.push(D.d);continue}
+  let prevArr=0;
+  for(const l of D.legs){
+   let dep=base+hm(l.dh);while(dep<prevArr)dep+=864e5;
+   const x=new Date(dep);let arr=Date.UTC(x.getUTCFullYear(),x.getUTCMonth(),x.getUTCDate())+hm(l.ah);while(arr<=dep)arr+=864e5;
+   const key=l.o+l.d+dep;if(seen.has(key))continue;seen.add(key);
+   legs.push({fl:l.fl,o:l.o,d:l.d,dep,arr,pax:l.pax});prevArr=arr;
+  }
+ }
+ legs.sort((a,b)=>a.dep-b.dep);
+ return {legs,bad};
+}
+function legBaremo(l){
+ const k=l.o+'-'+l.d,blk=(l.arr-l.dep)/3.6e6;
+ if(l.pax)return {h:Math.round(blk*.5*100)/100,est:false,pax:true};
+ return BAREMO[k]?{h:BAREMO[k],est:false}:{h:Math.round(blk*1.045*100)/100,est:true};
+}
+function services(legs){
+ const S=[];
+ for(const l of legs){const s=S[S.length-1];
+  if(s&&l.o===s[s.length-1].d&&l.dep-s[s.length-1].arr<6*3.6e6)s.push(l);else S.push([l])}
+ return S;
+}
+function dayStartMs(a,day){let g=day*864e5;for(let i=0;i<3;i++){const l=loc(a,g);g-=(l.day*864e5+l.h*3.6e6)-day*864e5}return g}
+function c3Of(S){
+ const o=S[0].o,pres=(o==='MAD')?1.25:1.0,H=3.6e6;
+ const fl=S.map(l=>({a:l.dep,b:l.dep+legBaremo(l).h*H}));
+ const start=S[0].dep-pres*H,end=fl[fl.length-1].b+.5*H;
+ const d0=loc(o,start).day,d1=loc(o,end).day,le=S[S.length-1],chg=loc(le.d,le.arr).day>loc(le.o,le.dep).day;let c=0;
+ for(let d=d0;d<=d1;d++){
+  if(o!=='MAD'&&d1>d0&&d===d0)continue;
+  const a=dayStartMs(o,d),b=dayStartMs(o,d+1);let f=0;
+  for(const x of fl){const p=Math.max(x.a,a),q=Math.min(x.b,b);if(q>p)f+=(q-p)/H}
+  if(f<=0&&d!==d0&&!(d===d1&&chg))continue;
+  c+=Math.max(0,3-f)}
+ return c<0.005?0:c}
+// análisis de un servicio: baremo, noche, C3
+function svcInfo(S){
+ const o=S[0].o,dep1=S[0].dep,L0=loc(o,dep1);
+ const pres=(o==='MAD')?1.25:1.0;
+ const items=S.map(l=>{const s=L0.h+(l.dep-dep1)/3.6e6,b=legBaremo(l);return {s,e:s+b.h,b}});
+ let night=0,acc=0,forced=false;
+ for(const it of items){
+  if(it.b.pax)continue;
+  if(forced){night+=it.e-it.s;continue}
+  for(let d=-1;d<=3;d++){
+   const a=Math.max(it.s,24*d+21),b=Math.min(it.e,24*d+31);
+   if(b>a){
+    if(acc+(b-a)>3){night+=it.e-a;forced=true;break}
+    night+=b-a;acc+=b-a;
+   }
+  }
+ }
+ const baremo=items.reduce((s,x)=>s+x.b.h,0);
+ const est=items.some(x=>x.b.est);
+ // complemento de 3 horas (art. 105): por cada día local (del lugar donde empieza la actividad) con actividad aérea,
+ // 3 h menos las horas voladas ese día. Día = horario local del origen; el vuelo dura lo que cobra (baremo).
+ const c3=c3Of(S);
+ const act=pres+(S[S.length-1].arr-dep1)/3.6e6+0.5;
+ return {baremo,night,c3,act,est,dep1,o,presMs:dep1-pres*3.6e6};
+}
+// días de dieta (art. 125): cada día natural local con actividad aérea o fuera de la base.
+// Si ese día tocas algún aeropuerto extranjero (sales, llegas o duermes), dieta extranjera (el día mixto cuenta la mayor).
+function dietaDays(legs,y,m){
+ const L=[...legs].sort((a,b)=>a.dep-b.dep),D={};
+ const get=d=>D[d]||(D[d]={day:d,ev:[],pl:[],startBase:null});
+ const ap=(d,a,t,kind)=>{const x=get(d);x.ev.push({t,a,kind});x.pl.push(a)};
+ L.forEach((l,i)=>{
+  const dO=loc(l.o,l.dep).day,dD=loc(l.d,l.arr).day;
+  ap(dO,l.o,l.dep,'dep');ap(dD,l.d,l.arr,'arr');
+  // salida del extranjero justo antes de medianoche local: un pequeño retraso la pasa al día siguiente y cuenta ese día como extranjero
+  if(!SPAIN.has(l.o)&&dD>dO&&loc(l.o,l.dep).h>=23)ap(dD,l.o,l.dep,'late');
+  const n=L[i+1];
+  if(n&&n.o===l.d&&l.d!=='MAD'){const dn=loc(n.o,n.dep).day;for(let d=dD+1;d<dn;d++)ap(d,l.d,l.arr,'stay')}
+ });
+ for(const S of services(L)){
+  const f=S[0],e=S[S.length-1],pr=f.dep-(f.o==='MAD'?1.25:1.0)*3.6e6,rl=e.arr+.5*3.6e6;
+  ap(loc(f.o,pr).day,f.o,pr,'dep');ap(loc(e.d,rl).day,e.d,rl,'rel');
+ }
+ const days=[];
+ for(const k of Object.keys(D)){
+  const x=D[k];x.ev.sort((p,q)=>p.t-q.t);
+  const foreign=x.pl.some(a=>!SPAIN.has(a)),spain=x.pl.some(a=>SPAIN.has(a));
+  const f=x.ev[0],startBase=f.kind==='dep'&&f.a==='MAD';
+  const route=[];x.ev.forEach(e=>{if(e.kind!=='stay'&&route[route.length-1]!==e.a)route.push(e.a)});
+  const rt=route.length?route.join(' → '):x.pl[0];
+  const stay=x.ev.every(e=>e.kind==='stay');
+  let type=foreign?(startBase?'extPart':'extFull'):(startBase?'nacPart':'nacFull'),why;
+  if(stay)why=foreign?'día en el extranjero sin vuelos ('+rt+')':'día fuera de Madrid sin vuelos ('+rt+')';
+  else if(x.ev.some(e=>e.kind==='late')&&!x.ev.some(e=>(e.kind==='dep'||e.kind==='stay')&&!SPAIN.has(e.a)))why='llegas a Madrid, pero sales de fuera de España casi a medianoche: con un retraso de unos minutos cuenta como internacional ('+rt+')';
+  else if(foreign&&spain)why='día mixto, cuenta la internacional ('+rt+')';
+  else if(foreign)why='vuelas fuera de España ('+rt+')';
+  else why='vuelo dentro de España ('+rt+')';
+  days.push({day:+k,type,why});
+ }
+ const mStart=Math.floor(Date.UTC(y,m-1,1)/864e5),mEnd=Math.floor(Date.UTC(y,m,1)/864e5);
+ return days.sort((p,q)=>p.day-q.day).filter(x=>x.day>=mStart&&x.day<mEnd);
+}
+function inMonth(legs,y,m){const a=Date.UTC(y,m-1,1),b=Date.UTC(y,m,1);return legs.filter(l=>l.dep>=a&&l.dep<b)}
+
+// ===== cálculo de la nómina =====
+function estimate(P){
+ // P: legs(todas las del texto), y, m (mes de la programación), perfil...
+ const i=NIV.indexOf(P.nivel),cmd=P.func==='c';
+ const f=1+(P.rev||0)/100,trien=Math.min(P.trien||0,12);
+ const sueldo=SUELDO*f,antig=sueldo*.008*trien,gc=T.gc[i]*f,G=T.G[i]*f,prod=(cmd?PROD_CMD:prodCop(i))*f;
+ const senior=!cmd&&P.senior;
+ const func=(cmd?PRIMA_CMD[P.grupo===2?1:0]:PRIMA_COP+(senior?SENIOR:0))*f;
+ // mes de la nómina = mes siguiente a la programación
+ const pm=P.m===12?{y:P.y+1,m:1}:{y:P.y,m:P.m+1};
+ const pagas=P.pagas==='auto'?((pm.y>2026)?'12':'15'):P.pagas;
+ const m12=pagas==='12';
+ let ex=P.extra;if(ex==='auto')ex=(pm.y===2026&&(pm.m===10||pm.m===11))?'g':(pm.m===7||pm.m===12)?'e':(pm.m===4?'c':'n');
+ const kF=m12?15/12:1,kP=m12?(cmd?15:14)/12:1;
+ const fijos=[['Sueldo base',sueldo*kF],['Antigüedad',antig*kF],['Complemento transitorio',gc*kF],[cmd?'Prima de comandante':senior?'Prima de copiloto y senior':'Prima de copiloto',func*kP],['Productividad',prod*kF]];
+ const E=sueldo+antig+gc+prod+func+G,C=sueldo+antig+gc+prod+G+(cmd?func:0);
+ const extra=m12?0:((ex==='e'||ex==='g')?E:ex==='c'?C:0);
+ const flex=(P.flex==null||isNaN(P.flex))?FLEX:Math.max(P.flex,0);
+ const nomBruto=fijos.reduce((s,x)=>s+x[1],0)+extra-flex;
+ // vuelos del mes
+ const legs=inMonth(P.legs,P.y,P.m),Sv=services(legs);
+ const CA=P.canc||{},skey=S=>S[0].dep+'-'+S[0].o+S[S.length-1].d;
+ const infos=Sv.map(S=>{const i=svcInfo(S),st=CA[skey(S)];
+  if(st==='c')return {...i,baremo:i.baremo*.95,night:i.night*.95,c3:S[0].o==='MAD'?3:0,act:0,st};
+  if(st==='q')return {...i,baremo:0,night:0,c3:0,act:0,st};
+  return i});
+ const B=infos.reduce((s,x)=>s+x.baremo,0),N=infos.reduce((s,x)=>s+x.night,0),C3=infos.reduce((s,x)=>s+x.c3,0);
+ const AL0=infos.reduce((s,x)=>s+x.act,0);
+ const cur=(P.sim||0)+(P.curso||0),vac=P.vac||0,imH=P.imCasa||0,imB=0;
+ const vh=(P.vmed>0?P.vmed/30:VAC.h);
+ const H=B+.25*N+vac*vh;
+ const A=C3+2.53*cur+vac*VAC.a+2.53*imH+5.06*imB;
+ const AL=AL0+6*cur+vac*VAC.al;
+ const bh=G/70,pAd=T.adic[i]*f,pAt=T.atip[i]*f;
+ const flightAmt=Math.min(H,70)*bh+Math.max(H-70,0)*pAd+A*pAt;
+ const adj=flightAmt>G?.1957*Math.min(A*pAt,flightAmt-G):0;
+ const M1=flightAmt+adj;
+ const M2=Math.min(AL,156.54)*T.al1[i]*f+Math.max(AL-156.54,0)*T.al2[i]*f;
+ const prv=Math.max(M1,M2,G),pv=prv-G;
+ // dietas
+ const dd0=dietaDays(P.legs.filter(l=>!Sv.some(S=>CA[skey(S)]&&S.includes(l))),P.y,P.m),OV=P.ov||{},dd=[];
+ {// cursos o destacamentos fuera de Madrid: cada día fuera cuenta dieta (internacional o nacional)
+  const mS=Math.floor(Date.UTC(P.y,P.m-1,1)/864e5),mE=Math.floor(Date.UTC(P.y,P.m,1)/864e5),rk=t=>({extFull:4,extPart:3,nacFull:2,nacPart:1})[t];
+  for(const s of (P.stays||[])){for(let d=Math.max(s.from,mS);d<=Math.min(s.to,mE-1);d++){
+   const type=s.type==='nac'?'nacFull':'extFull',k=dd0.findIndex(x=>x.day===d);
+   if(k<0)dd0.push({day:d,type,why:'curso o destacamento fuera de Madrid'});
+   else if(rk(type)>rk(dd0[k].type))dd0[k]={...dd0[k],type,why:'curso o destacamento fuera de Madrid'}}}
+  dd0.sort((a,b)=>a.day-b.day)}
+ for(const x of dd0){const o=OV[x.day];if(o==='none')continue;dd.push(o==='ext'?{...x,type:'extFull',ch:1}:o==='nac'?{...x,type:'nacFull',ch:1}:x)}
+ const cnt={extFull:0,extPart:0,nacFull:0,nacPart:0};dd.forEach(x=>cnt[x.type]++);
+ const fx=P.fx,dEx=Math.max(DE_USD*fx,DE_MIN),dNa=DN;
+ const aE=P.aExt||0,aN=P.aNac||0;
+ const nExt=Math.max(cnt.extFull+cnt.extPart+aE,0),nNac=Math.max(cnt.nacFull+cnt.nacPart+(P.sim||0)+aN,0);
+ const dTot=nExt*dEx+nNac*dNa;
+ const exento=Math.min(dTot,Math.max(cnt.extFull*EX.extFull+cnt.extPart*EX.extPart+cnt.nacFull*EX.nacFull+cnt.nacPart*EX.nacPart+aE*86+aN*45+(P.sim||0)*EX.nacFull,0));
+ const plusIm=(imH+imB)*188.34*f,rec=P.rec?RECOG*f:0,ces=(P.dpa||0)*(cmd?CES_C:CES_P)*f,otros=P.otros||0;
+ const Gpag=G*kF;
+ const atrBruto=Gpag+pv+dTot+rec+ces+plusIm+otros,atrImp=atrBruto-exento;
+ // deducciones
+ const rate=(P.irpf||0)/100,bf=T.base[i]+109.15*trien;
+ const fl={retiro:bf*.047907,solid:fSol(i)*f,envera:11.85,mutual:bf*.010193,ccv:11.65};
+ const fondos=fl.retiro+fl.mutual+fl.solid+fl.envera+fl.ccv;
+ const prorrata=m12?0:.25*E+21.49;
+ const esp=P.esp>0?P.esp:ESP_COT,CAPy=P.y>=2026?5101.20:4909.50,SOL=P.y>=2026?[.0115,.0125,.0146]:[.0092,.0106,.0115];
+ const solid=(ex)=>{ex=Math.max(ex,0);const t1=Math.min(ex,.1*CAPy),t2=Math.min(Math.max(ex-.1*CAPy,0),.4*CAPy),t3=Math.max(ex-.5*CAPy,0);return(t1*SOL[0]+t2*SOL[1]+t3*SOL[2])/6};
+ const nomM=nomBruto-extra,cotN=nomM+flex+esp+COT_FONDOS+prorrata,baseN=Math.min(cotN,CAPy),room=Math.max(CAPy-Math.min(nomM+flex+ESP_COT+COT_FONDOS+prorrata,CAPy),0);
+ const baseA=Math.min(Math.max(atrImp,0),room),exA=Math.max(atrImp,0)-baseA;
+ const ssN=baseN*(.047+.0155+.001+(P.y>=2026?.0015:.0013)),ssA=baseA*(.047+.0155+.001+(P.y>=2026?.0015:.0013));
+ const csN=solid(cotN-CAPy),csA=solid(exA);
+ const ss=ssN+ssA,cs=csN+csA,cot=cotN+Math.max(atrImp,0);
+ const irNom=nomM*rate,irEsp=esp*rate,irAtr=Math.max(atrImp,0)*rate;
+ const fondosX=fl.retiro+fl.mutual+fl.solid+fl.envera;
+ const irExtra=extra*rate,dedExtra=extra>0?irExtra+(ex==='g'?0:fondosX):0;
+ const ded=fondos+irNom+irEsp+irAtr+ss+cs+dedExtra;
+ const bruto=nomBruto+atrBruto;
+ return {baseN,baseA,exA,ssN,ssA,csN,csA,irExtra,fondosX,dedExtra,esp,vh,skey,flex,dd0,dd,dEx,dNa,ex,fl,cot,svcs:Sv,plusIm,pm,pagas,ex,fijos,extra,nomBruto,Gpag,pv,prv,B,N,C3,H,A,AL,nExt,nNac,cnt,dTot,exento,rec,ces,atrBruto,atrImp,fondos,irNom,irAtr,irEsp,ss,cs,ded,bruto,neto:bruto-ded,rate,infos,legs,est:infos.some(x=>x.est),M1,M2,adj};
+}
+
+const $=id=>document.getElementById(id),MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const eur=x=>x.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+let STAYS=[];try{STAYS=JSON.parse(localStorage.getItem('nominaStay')||'[]')}catch(e){}
+let CANC={};try{CANC=JSON.parse(localStorage.getItem('nominaCanc')||'{}')}catch(e){}
+let OV={};try{OV=JSON.parse(localStorage.getItem('nominaOV')||'{}')}catch(e){}
+NIV.forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;$('nivel').appendChild(o)});$('nivel').value='9';
+const IDS=['mes','txt','dpa','sim','cur','vac','vmed','aext','anac','otros','imc','elh','func','nivel','trien','flex','pagas','extra','fx','rev','rec','grupo','senior','realb','irpf','espv'];
+function save(){try{const o={};IDS.forEach(i=>o[i]=$(i).value);localStorage.setItem('nomina3',JSON.stringify(o))}catch(e){}}
+function load(){try{const o=JSON.parse(localStorage.getItem('nomina3')||'{}');IDS.forEach(i=>{if(o[i]!=null)$(i).value=o[i]});if(!['n','e','c','g'].includes($('extra').value))$('extra').value='n'}catch(e){}}
+load();
+if(!$('mes').value||$('mes').value<'2026-01'){const d=new Date();d.setMonth(d.getMonth()+1);$('mes').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
+
+function drawStays(){const el=$('stays');el.innerHTML=STAYS.map((s,i)=>`<div class="stay"><div class="g2"><div><label for="sa${i}">Desde</label><input id="sa${i}" type="date" data-i="${i}" data-k="a" value="${s.a||''}"></div><div><label for="sb${i}">Hasta</label><input id="sb${i}" type="date" data-i="${i}" data-k="b" value="${s.b||''}"></div></div><div class="g2 fld"><div><select aria-label="Destino" data-i="${i}" data-k="t"><option value="ext" ${s.t!=='nac'?'selected':''}>Extranjero (internacional)</option><option value="nac" ${s.t==='nac'?'selected':''}>España (nacional)</option></select></div><div><button type="button" data-del="${i}">Quitar</button></div></div></div>`).join('');
+ el.querySelectorAll('[data-k]').forEach(x=>x.onchange=()=>{STAYS[+x.dataset.i][x.dataset.k]=x.value;saveStays();calc()});
+ el.querySelectorAll('[data-del]').forEach(x=>x.onclick=()=>{STAYS.splice(+x.dataset.del,1);saveStays();drawStays();calc()})}
+function saveStays(){try{localStorage.setItem('nominaStay',JSON.stringify(STAYS))}catch(e){}}
+$('addstay').onclick=()=>{STAYS.push({a:'',b:'',t:'ext'});saveStays();drawStays()};
+drawStays();
+const row=(a,b,c)=>`<div class="row ${c||''}"><span>${a}</span><span>${b}</span></div>`;
+const sec=(title,total,body,open)=>`<details class="card"${open?' open':''}><summary><span class="sum"><span>${title}</span><span class="v">${total}</span></span></summary><div class="bd">${body}</div></details>`;
+const pnum=x=>x.includes(',')?parseFloat(x.replace(/\./g,'').replace(',','.')):parseFloat(x);
+const espSum=()=>$('espv').value.replace(/\s*([x×*])\s*/gi,'$1').split(/[\s;+]+/).reduce((s,tk)=>{let m=tk.match(/^(\d+)[x×*]([\d.,]+)$/i)||tk.match(/^([\d.,]+)[x×*](\d+)$/i);if(m){const a=m[1].match(/^\d+$/)&&!m[2].match(/^\d+$/)?[m[1],m[2]]:m[1].match(/^\d+$/)&&m[2].match(/^\d+$/)?[m[1],m[2]]:[m[2],m[1]];return s+(a[0].match(/^\d+$/)&&(a[1].includes(',')||a[1].includes('.'))?+a[0]*pnum(a[1]):pnum(a[0])*(+a[1]||1))||s}return s+(/^[\d.,]+$/.test(tk)?pnum(tk)||0:0)},0);
+function calc(){
+ save();const out=$('out'),[py,pmn]=$('mes').value.split('-').map(Number);
+ if(!py){out.innerHTML='<div class="warn">Elegir el mes de la nómina.</div>';return}
+ const prev=(y,m,k)=>{let t=y*12+m-1-k;return [Math.floor(t/12),t%12+1]};
+ const pp=prev(py,pmn,1);$('lblprog').textContent='Etapas (Hora UTC) de la programación de '+MES[pp[1]-1]+' '+pp[0];
+ if(!(parseFloat($('irpf').value)>0)){out.innerHTML='<div class="warn">Falta el porcentaje de IRPF del mes (figura en la nómina anterior).</div>';return}
+ const [y,m]=pp;const best={c:0};
+ const r0=parseEtapas($('txt').value,y,m);const {legs,bad}=r0;best.c=inMonth(legs,y,m).length;
+ const n=id=>parseFloat($(id).value)||0;
+ const P={legs,y,m,func:$('func').value,nivel:$('nivel').value,grupo:+$('grupo').value,senior:$('senior').value==='1',trien:n('trien'),flex:parseFloat($('flex').value),pagas:$('pagas').value,extra:$('extra').value,rev:n('rev'),rec:$('rec').value==='1',sim:n('sim'),curso:n('cur'),vac:n('vac'),vmed:n('vmed'),canc:CANC[y+'-'+m]||{},stays:STAYS.filter(s=>s.a&&s.b).map(s=>({from:Math.floor(Date.parse(s.a)/864e5),to:Math.floor(Date.parse(s.b)/864e5),type:s.t})),aExt:n('aext'),aNac:n('anac'),ov:OV[y+'-'+m]||{},imCasa:n('imc'),dpa:n('dpa'),esp:17.47+espSum(),fx:n('fx')||0.8742,irpf:n('irpf'),otros:n('otros')};
+ if(!best.c&&!(n('sim')||n('cur')||n('vac')||n('dpa')||n('imc')||STAYS.some(s=>s.a&&s.b))){let alt='';for(const k of [0,2,3,-1]){const [y2,m2]=prev(py,pmn,k);const c2=inMonth(parseEtapas($('txt').value,y2,m2).legs,y2,m2).length;if(c2){alt=' Los vuelos pegados parecen de '+MES[m2-1]+' '+y2+'.';break}}
+  out.innerHTML='<div class="warn">No hay vuelos de '+MES[pp[1]-1]+' '+pp[0]+' en el texto. Para la nómina de '+MES[pmn-1]+' hace falta la programación de '+MES[pp[1]-1]+'.'+alt+'</div>';return}
+ const r=estimate(P),pm=r.pm;
+ const sepExtra=(r.ex==='g')?0:r.extra;
+ const exento=r.exento,exceso=Math.max(r.dTot-exento,0);
+ const fijosL=r.fijos.filter(f=>f[1]>0).map(f=>row(f[0],eur(f[1]))).join('');
+ const nomTotal=r.nomBruto-sepExtra,bruto=r.bruto-sepExtra;
+ let h=`<div class="hero"><div class="k">Bruto estimado · ${MES[pm.m-1]} ${pm.y}</div><div class="big">${eur(bruto)}</div><div class="chips"><span class="chip">Mensual ${eur(nomTotal)}</span><span class="chip">Atrasos ${eur(r.atrBruto)}</span><span class="chip">${best.c} vuelos de ${MES[m-1]}</span></div>`;
+ const dSep=sepExtra?r.dedExtra:0,dMain=r.ded-dSep,neto=bruto-dMain;
+ h+=`<div class="neto"><span>Neto estimado</span><b>${eur(neto)}</b></div>`;
+ const real=n('realb');if(real)h+=`<div class="cmp">Real ${eur(real)} · diferencia ${eur(bruto-real)}</div>`;
+ h+='</div>';
+ h+=sec('Nómina mensual · '+MES[pm.m-1],eur(nomTotal),row('Salario flexible','−'+eur(r.flex).replace('−',''))+fijosL+(r.ex==='g'?row('Extra dentro de la mensual',eur(r.extra)):'')+row('Total devengado',eur(nomTotal),'tot'),false);
+ if(sepExtra)h+=sec('Paga extra · liquidación aparte',eur(sepExtra),row('Total devengado',eur(sepExtra),'tot'),false);
+ {const f=1+(n('rev')||0)/100,b1=pm.m===1?200*f:0,b2=pm.m===7?250*f:0,hx=Math.ceil(n('elh'))*40*f;
+  if(b1||b2||hx)h+=sec('E-learning · liquidación aparte',eur(b1+b2+hx),(b1?row('Formación E-Learning · 1ª bolsa',eur(b1)):'')+(b2?row('Formación E-Learning · 2ª bolsa',eur(b2)):'')+(hx?row('Horas de más ('+Math.ceil(n('elh'))+' h × 40 €)',eur(hx)):'')+row('Total devengado',eur(b1+b2+hx),'tot')+'<p class="m">Se liquida en hoja aparte, por eso no entra en el bruto de arriba.</p>',false)}
+ h+=sec('Atrasos · variables de '+MES[m-1],eur(r.atrBruto),row('P. R. Viaje Garantizada',eur(r.Gpag))+row('Prima Razón Vje Variable',eur(r.pv))+row('Dieta Desplazamien Vuelo',eur(exento))+(r.rec?row('Indem. Renuncia Recogida',eur(r.rec)):'')+row('Dietas (Exceso de Topes)',eur(exceso))+(r.ces?row('Cesión Días Libres Pilotos',eur(r.ces)):'')+(r.plusIm?row('Plus de imaginaria',eur(r.plusIm)):'')+(n('otros')?row('Otros',eur(n('otros'))):'')+row('Total devengado',eur(r.atrBruto),'tot'),false);
+const R_=v=>'<span class="neg">−'+eur(v).replace('−','')+'</span>',bT=r.baseN+r.baseA,yr26=y>=2026||pm.y>=2026,mei=yr26?.0015:.0013;
+ const conv=r.fl.retiro+r.fl.mutual+r.fl.solid+r.fl.envera+r.fl.ccv,ssT=r.ssN+r.ssA,irT=r.irNom+r.irEsp+r.irAtr+(dSep?0:r.irExtra);
+ h+=sec('Deducciones',`<span class="dsum">−${eur(dMain).replace('−','')}</span>`,
+  `<p class="m" style="margin:0 0 4px"><b>Convenio · fondos</b></p>`+row('Concierto colectivo de vida',R_(r.fl.ccv))+row('Fondo retiro vuelo',R_(r.fl.retiro))+row('Fondo solidario pilotos',R_(r.fl.solid))+row('Fundación ENVERA',R_(r.fl.envera))+row('Fondo mutual',R_(r.fl.mutual))+
+  `<p class="m" style="margin:8px 0 4px"><b>Seguridad Social · estatal</b></p>`+row('Contingencias comunes 4,70 %',R_(bT*.047))+row('Desempleo 1,55 %',R_(bT*.0155))+row('Formación profesional 0,10 %',R_(bT*.001))+row('MEI '+(mei*100).toFixed(2).replace('.',',')+' %',R_(bT*mei))+(r.csN+r.csA>0.005?row('Cuota de solidaridad (sobre la base máxima)',R_(r.csN+r.csA)):'')+
+  `<p class="m" style="margin:8px 0 4px"><b>IRPF · ${n('irpf').toString().replace('.',',')} %</b></p>`+row('Sobre nómina mensual',R_(r.irNom+(dSep?0:r.irExtra)))+row('Sobre atrasos',R_(r.irAtr))+(r.irEsp>0.005?row('Ingreso a cuenta (especie)',R_(r.irEsp)):'')+
+  row('Total deducciones',R_(dMain),'tot')+row('Neto estimado',eur(neto),'tot')+'<p class="m">Solo la nómina mensual y los atrasos. La paga extra, el e-learning y el simulador salen en hojas aparte.</p>',false);
+ if(dSep)h+=sec('Paga extra · neto',eur(sepExtra-dSep),row('Bruto',eur(sepExtra))+row('Fondos (convenio)',R_(r.fondosX))+row('IRPF',R_(r.irExtra))+row('Neto',eur(sepExtra-dSep),'tot'),false);
+ const fd=d=>{const x=new Date(d*864e5);return x.getUTCDate()+' '+MES[x.getUTCMonth()].slice(0,3)};
+ const dayRows=r.dd0.map(x=>{const o=OV[y+'-'+m]&&OV[y+'-'+m][x.day];const cur=o==='none'?null:(o==='ext'?'ext':o==='nac'?'nac':(x.type[0]==='e'?'ext':'nac'));const lab=cur==='ext'?'Internacional':cur==='nac'?'Nacional':'No cuenta';const amt=cur==='ext'?eur(r.dEx):cur==='nac'?eur(r.dNa):'—';return `<button type="button" class="li dayb" data-d="${x.day}" data-c="${cur||'none'}" data-a="${x.type[0]==='e'?'ext':'nac'}"><span><b>${fd(x.day)}</b><span class="pill ${cur==='ext'?'ext':''}">${lab}</span><span class="m">${x.why}${o?' · cambiado a mano':''}</span></span><span>${amt}</span></button>`}).join('');
+ h+=sec('Dietas · día a día',eur(r.dTot),`<p class="m" style="margin:0 0 4px">Tocar un día para cambiarlo: nacional, internacional o no cuenta. Nacional ${eur(r.dNa)} · internacional ${eur(r.dEx)}.</p>`+dayRows+(n('sim')?row('Simulador × '+n('sim'),'Nacional · '+eur(n('sim')*r.dNa)):'')+(n('aext')||n('anac')?row('Ajuste manual',(n('aext')>0?'+':'')+n('aext')+' int. · '+(n('anac')>0?'+':'')+n('anac')+' nac.'):'')+row('Total dietas',eur(r.dTot),'tot')+`<p class="m">${r.nExt} internacionales y ${r.nNac} nacionales (incluye simulador).</p>`,false);
+ const u=ms=>{const d=new Date(ms);return String(d.getUTCDate()).padStart(2,'0')+'/'+String(d.getUTCMonth()+1).padStart(2,'0')+' '+String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0')};
+ h+=sec('Vuelos leídos · '+MES[m-1],String(r.svcs.reduce((s,S)=>s+S.length,0)),`<p class="m" style="margin:0 0 4px">Salida UTC · horas de cobro (baremo) · nocturnas. Tocar un servicio para marcarlo como cancelado (se paga el 95 %), quitado (no se paga) o normal. Si falta un vuelo, añadirlo a mano arriba.</p>`+r.svcs.map((S,k)=>{const i=r.infos[k],key=r.skey(S),lab=i.st==='c'?'Cancelado · se paga el 95 %':i.st==='q'?'Quitado · no cuenta':'';return `<button type="button" class="li svb" data-k="${key}" data-s="${i.st||''}"><span><b>${S.map(l=>l.o+' → '+l.d).join('  ')}</b><span class="m">${u(S[0].dep)} · ${(i.baremo).toFixed(2)} h · ${i.night.toFixed(1)} h noct${i.est?' (est.)':''}${lab?' · '+lab:''}</span></span></button>`}).join(''),false);
+ h+=sec('Cómo sale la prima variable','',`<p class="m" style="margin:0">Horas baremo ${r.B.toFixed(2)} + nocturnidad ${(r.N*.25).toFixed(2)}${n('vac')?' + vacaciones '+(n('vac')*r.vh).toFixed(2):''} = <b>${r.H.toFixed(2)} h</b> (70 h base + ${Math.max(r.H-70,0).toFixed(2)} adicionales).<br>Atípicas ${r.A.toFixed(2)} h (complemento 3 h: ${r.C3.toFixed(2)}).<br>Prima por razón de viaje ${eur(r.prv)} − garantizada ${eur(r.prv-r.pv)} = variable ${eur(r.pv)}.</p>`,false);
+ if(r.dd0.length>20)h+='<div class="warn">Salen muchos días de dieta seguidos. Revisar la lista de vuelos leídos por si alguna fecha está mal.</div>';
+ if(r.est)h+='<div class="warn">Hay rutas sin baremo conocido: se ha estimado su pago con el tiempo programado.</div>';
+ if(bad.length)h+=`<div class="warn">No se han podido fechar los días: ${bad.join(', ')}</div>`;
+ out.innerHTML=h;
+ out.querySelectorAll('.svb').forEach(b=>b.onclick=()=>{const k=y+'-'+m,c=b.dataset.k,s=b.dataset.s;CANC[k]=CANC[k]||{};const nx=s===''?'c':s==='c'?'q':'';if(nx)CANC[k][c]=nx;else delete CANC[k][c];try{localStorage.setItem('nominaCanc',JSON.stringify(CANC))}catch(e){}keep(calc)});
+ out.querySelectorAll('.dayb').forEach(b=>b.onclick=()=>{const k=y+'-'+m,d=b.dataset.d,c=b.dataset.c,a=b.dataset.a,o=a==='ext'?'nac':'ext';OV[k]=OV[k]||{};
+  const next=c===a?o:(c===o?'none':a);if(next===a)delete OV[k][d];else OV[k][d]=next;try{localStorage.setItem('nominaOV',JSON.stringify(OV))}catch(e){}keep(calc)});
+}
+/* recalcular conservando qué bloques estaban abiertos */
+function keep(fn){const open=[...$('out').querySelectorAll('details')].map(d=>d.open),sy=window.scrollY;fn();$('out').querySelectorAll('details').forEach((d,i)=>{if(open[i])d.open=true});window.scrollTo(0,sy)}
+$('madd').onclick=()=>{const f=$('mf').value,o=$('mo').value.trim().toUpperCase(),d=$('md').value.trim().toUpperCase(),h1=$('mh1').value.replace(':',''),h2=$('mh2').value.replace(':','');
+ if(!f||o.length!==3||d.length!==3||h1.length!==4||h2.length!==4){alert('Rellenar fecha, origen, destino y las dos horas.');return}
+ const dt=new Date(f+'T00:00:00Z'),W=['Dom','Lun','Mar','Mie','Jue','Vie','Sab'];
+ $('txt').value=($('txt').value.trim()+'\n'+dt.getUTCDate()+' '+W[dt.getUTCDay()]+' 0 '+o+' '+h1+' '+d+' '+h2).trim();['mo','md','mh1','mh2'].forEach(i=>$(i).value='');calc()};
+function updLbl(){const v=$('mes').value;if(!v)return;const [py,pmn]=v.split('-').map(Number);let t=py*12+pmn-2;$('lblprog').textContent='Etapas (Hora UTC) de la programación de '+MES[t%12]+' '+Math.floor(t/12);t=py*12+pmn-3;$('lblesp').textContent='Billetes de vuelos de '+MES[t%12]+' '+Math.floor(t/12)+' (€)'}
+let lastMes=$('mes').value;
+function resetMes(){if($('mes').value===lastMes)return;lastMes=$('mes').value;
+ ['dpa','sim','cur','vac','aext','anac','otros','imc','elh'].forEach(i=>$(i).value='0');['espv','realb','txt'].forEach(i=>$(i).value='');
+ $('irpf').value='';$('extra').value='n';STAYS=[];saveStays();drawStays();$('out').innerHTML='';save()}
+['input','change'].forEach(e=>$('mes').addEventListener(e,()=>{resetMes();updLbl()}));updLbl();
+$('go').onclick=calc;IDS.forEach(i=>$(i).addEventListener('change',()=>{save()}));
+</script></body></html>
