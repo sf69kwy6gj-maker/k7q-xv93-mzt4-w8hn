@@ -345,7 +345,7 @@ function estimate(P){
  const E=sueldo+antig+gc+prod+func+G,C=sueldo+antig+gc+prod+G+(cmd?func:0);
  const extra=m12?0:((ex==='e'||ex==='g')?E:ex==='c'?C:0);
  const flex=(P.flex==null||isNaN(P.flex))?FLEX:Math.max(P.flex,0);
- const nomBruto=fijos.reduce((s,x)=>s+x[1],0)+extra-flex;
+ const elnom=P.elnom||0,nomBruto=fijos.reduce((s,x)=>s+x[1],0)+extra-flex+elnom;
  // vuelos del mes
  const legs=inMonth(P.legs,P.y,P.m),Sv=services(legs);
  const CA=P.canc||{},skey=S=>S[0].dep+'-'+S[0].o+S[S.length-1].d;
@@ -399,10 +399,10 @@ function estimate(P){
  const ss=ssN+ssA,cs=csN+csA,cot=cotN+Math.max(atrImp,0);
  const irNom=nomM*rate,irEsp=esp*rate,irAtr=Math.max(atrImp,0)*rate;
  const fondosX=fl.retiro+fl.mutual+fl.solid+fl.envera;
- const irExtra=extra*rate,dedExtra=extra>0?irExtra+(ex==='g'?0:fondosX):0;
+ const irExtra=extra*rate,dedExtra=extra>0?irExtra+(ex==='e'?fondosX:0):0;
  const ded=fondos+irNom+irEsp+irAtr+ss+cs+dedExtra;
  const bruto=nomBruto+atrBruto;
- return {baseN,baseA,exA,ssN,ssA,csN,csA,irExtra,fondosX,dedExtra,esp,vh,skey,flex,dd0,dd,dEx,dNa,ex,fl,cot,svcs:Sv,plusIm,pm,pagas,ex,fijos,extra,nomBruto,Gpag,pv,prv,B,N,C3,H,A,AL,nExt,nNac,cnt,dTot,exento,rec,ces,atrBruto,atrImp,fondos,irNom,irAtr,irEsp,ss,cs,ded,bruto,neto:bruto-ded,rate,infos,legs,est:infos.some(x=>x.est),M1,M2,adj};
+ return {elnom,baseN,baseA,exA,ssN,ssA,csN,csA,irExtra,fondosX,dedExtra,esp,vh,skey,flex,dd0,dd,dEx,dNa,ex,fl,cot,svcs:Sv,plusIm,pm,pagas,ex,fijos,extra,nomBruto,Gpag,pv,prv,B,N,C3,H,A,AL,nExt,nNac,cnt,dTot,exento,rec,ces,atrBruto,atrImp,fondos,irNom,irAtr,irEsp,ss,cs,ded,bruto,neto:bruto-ded,rate,infos,legs,est:infos.some(x=>x.est),M1,M2,adj};
 }
 
 const $=id=>document.getElementById(id),MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
@@ -436,7 +436,7 @@ function calc(){
  const [y,m]=pp;const best={c:0};
  const r0=parseEtapas($('txt').value,y,m);const {legs,bad}=r0;best.c=inMonth(legs,y,m).length;
  const n=id=>parseFloat($(id).value)||0;
- const P={legs,y,m,func:$('func').value,nivel:$('nivel').value,grupo:+$('grupo').value,senior:$('senior').value==='1',trien:n('trien'),flex:parseFloat($('flex').value),pagas:$('pagas').value,extra:$('extra').value,rev:n('rev'),rec:$('rec').value==='1',sim:n('sim'),curso:n('cur'),vac:n('vac'),vmed:n('vmed'),canc:CANC[y+'-'+m]||{},stays:STAYS.filter(s=>s.a&&s.b).map(s=>({from:Math.floor(Date.parse(s.a)/864e5),to:Math.floor(Date.parse(s.b)/864e5),type:s.t})),aExt:n('aext'),aNac:n('anac'),ov:OV[y+'-'+m]||{},imCasa:n('imc'),dpa:n('dpa'),esp:17.47+espSum(),fx:n('fx')||0.8742,irpf:n('irpf'),otros:n('otros')};
+ const P={elnom:(m===6?250*(1+(n('rev')||0)/100):0),legs,y,m,func:$('func').value,nivel:$('nivel').value,grupo:+$('grupo').value,senior:$('senior').value==='1',trien:n('trien'),flex:parseFloat($('flex').value),pagas:$('pagas').value,extra:$('extra').value,rev:n('rev'),rec:$('rec').value==='1',sim:n('sim'),curso:n('cur'),vac:n('vac'),vmed:n('vmed'),canc:CANC[y+'-'+m]||{},stays:STAYS.filter(s=>s.a&&s.b).map(s=>({from:Math.floor(Date.parse(s.a)/864e5),to:Math.floor(Date.parse(s.b)/864e5),type:s.t})),aExt:n('aext'),aNac:n('anac'),ov:OV[y+'-'+m]||{},imCasa:n('imc'),dpa:n('dpa'),esp:17.47+espSum(),fx:n('fx')||0.8742,irpf:n('irpf'),otros:n('otros')};
  if(!best.c&&!(n('sim')||n('cur')||n('vac')||n('dpa')||n('imc')||STAYS.some(s=>s.a&&s.b))){let alt='';for(const k of [0,2,3,-1]){const [y2,m2]=prev(py,pmn,k);const c2=inMonth(parseEtapas($('txt').value,y2,m2).legs,y2,m2).length;if(c2){alt=' Los vuelos pegados parecen de '+MES[m2-1]+' '+y2+'.';break}}
   out.innerHTML='<div class="warn">No hay vuelos de '+MES[pp[1]-1]+' '+pp[0]+' en el texto. Para la nómina de '+MES[pmn-1]+' hace falta la programación de '+MES[pp[1]-1]+'.'+alt+'</div>';return}
  const r=estimate(P),pm=r.pm;
@@ -449,9 +449,9 @@ function calc(){
  h+=`<div class="neto"><span>Neto estimado</span><b>${eur(neto)}</b></div>`;
  const real=n('realb');if(real)h+=`<div class="cmp">Real ${eur(real)} · diferencia ${eur(bruto-real)}</div>`;
  h+='</div>';
- h+=sec('Nómina mensual · '+MES[pm.m-1],eur(nomTotal),row('Salario flexible','−'+eur(r.flex).replace('−',''))+fijosL+(r.ex==='g'?row('Extra dentro de la mensual',eur(r.extra)):'')+row('Total devengado',eur(nomTotal),'tot'),false);
+ h+=sec('Nómina mensual · '+MES[pm.m-1],eur(nomTotal),row('Salario flexible','−'+eur(r.flex).replace('−',''))+fijosL+(r.elnom?row('Formación E-Learning · 2ª bolsa',eur(r.elnom)):'')+(r.ex==='g'?row('Extra dentro de la mensual',eur(r.extra)):'')+row('Total devengado',eur(nomTotal),'tot'),false);
  if(sepExtra)h+=sec('Paga extra · liquidación aparte',eur(sepExtra),row('Total devengado',eur(sepExtra),'tot'),false);
- {const f=1+(n('rev')||0)/100,b1=pm.m===1?200*f:0,b2=pm.m===7?250*f:0,hx=Math.ceil(n('elh'))*40*f;
+ {const f=1+(n('rev')||0)/100,b1=pm.m===1?200*f:0,b2=0,hx=Math.ceil(n('elh'))*40*f;
   if(b1||b2||hx)h+=sec('E-learning · liquidación aparte',eur(b1+b2+hx),(b1?row('Formación E-Learning · 1ª bolsa',eur(b1)):'')+(b2?row('Formación E-Learning · 2ª bolsa',eur(b2)):'')+(hx?row('Horas de más ('+Math.ceil(n('elh'))+' h × 40 €)',eur(hx)):'')+row('Total devengado',eur(b1+b2+hx),'tot')+'<p class="m">Se liquida en hoja aparte, por eso no entra en el bruto de arriba.</p>',false)}
  h+=sec('Atrasos · variables de '+MES[m-1],eur(r.atrBruto),row('P. R. Viaje Garantizada',eur(r.Gpag))+row('Prima Razón Vje Variable',eur(r.pv))+row('Dieta Desplazamien Vuelo',eur(exento))+(r.rec?row('Indem. Renuncia Recogida',eur(r.rec)):'')+row('Dietas (Exceso de Topes)',eur(exceso))+(r.ces?row('Cesión Días Libres Pilotos',eur(r.ces)):'')+(r.plusIm?row('Plus de imaginaria',eur(r.plusIm)):'')+(n('otros')?row('Otros',eur(n('otros'))):'')+row('Total devengado',eur(r.atrBruto),'tot'),false);
 const R_=v=>'<span class="neg">−'+eur(v).replace('−','')+'</span>',bT=r.baseN+r.baseA,yr26=y>=2026||pm.y>=2026,mei=yr26?.0015:.0013;
@@ -461,7 +461,7 @@ const R_=v=>'<span class="neg">−'+eur(v).replace('−','')+'</span>',bT=r.base
   `<p class="m" style="margin:8px 0 4px"><b>Seguridad Social · estatal</b></p>`+row('Contingencias comunes 4,70 %',R_(bT*.047))+row('Desempleo 1,55 %',R_(bT*.0155))+row('Formación profesional 0,10 %',R_(bT*.001))+row('MEI '+(mei*100).toFixed(2).replace('.',',')+' %',R_(bT*mei))+(r.csN+r.csA>0.005?row('Cuota de solidaridad (sobre la base máxima)',R_(r.csN+r.csA)):'')+
   `<p class="m" style="margin:8px 0 4px"><b>IRPF · ${n('irpf').toString().replace('.',',')} %</b></p>`+row('Sobre nómina mensual',R_(r.irNom+(dSep?0:r.irExtra)))+row('Sobre atrasos',R_(r.irAtr))+(r.irEsp>0.005?row('Ingreso a cuenta (especie)',R_(r.irEsp)):'')+
   row('Total deducciones',R_(dMain),'tot')+row('Neto estimado',eur(neto),'tot')+'<p class="m">Solo la nómina mensual y los atrasos. La paga extra, el e-learning y el simulador salen en hojas aparte.</p>',false);
- if(dSep)h+=sec('Paga extra · neto',eur(sepExtra-dSep),row('Bruto',eur(sepExtra))+row('Fondos (convenio)',R_(r.fondosX))+row('IRPF',R_(r.irExtra))+row('Neto',eur(sepExtra-dSep),'tot'),false);
+ if(dSep)h+=sec('Paga extra · neto',eur(sepExtra-dSep),row('Bruto',eur(sepExtra))+(r.ex==='e'?row('Fondos (convenio)',R_(r.fondosX)):'')+row('IRPF',R_(r.irExtra))+row('Neto',eur(sepExtra-dSep),'tot'),false);
  const fd=d=>{const x=new Date(d*864e5);return x.getUTCDate()+' '+MES[x.getUTCMonth()].slice(0,3)};
  const dayRows=r.dd0.map(x=>{const o=OV[y+'-'+m]&&OV[y+'-'+m][x.day];const cur=o==='none'?null:(o==='ext'?'ext':o==='nac'?'nac':(x.type[0]==='e'?'ext':'nac'));const lab=cur==='ext'?'Internacional':cur==='nac'?'Nacional':'No cuenta';const amt=cur==='ext'?eur(r.dEx):cur==='nac'?eur(r.dNa):'—';return `<button type="button" class="li dayb" data-d="${x.day}" data-c="${cur||'none'}" data-a="${x.type[0]==='e'?'ext':'nac'}"><span><b>${fd(x.day)}</b><span class="pill ${cur==='ext'?'ext':''}">${lab}</span><span class="m">${x.why}${o?' · cambiado a mano':''}</span></span><span>${amt}</span></button>`}).join('');
  h+=sec('Dietas · día a día',eur(r.dTot),`<p class="m" style="margin:0 0 4px">Tocar un día para cambiarlo: nacional, internacional o no cuenta. Nacional ${eur(r.dNa)} · internacional ${eur(r.dEx)}.</p>`+dayRows+(n('sim')?row('Simulador × '+n('sim'),'Nacional · '+eur(n('sim')*r.dNa)):'')+(n('aext')||n('anac')?row('Ajuste manual',(n('aext')>0?'+':'')+n('aext')+' int. · '+(n('anac')>0?'+':'')+n('anac')+' nac.'):'')+row('Total dietas',eur(r.dTot),'tot')+`<p class="m">${r.nExt} internacionales y ${r.nNac} nacionales (incluye simulador).</p>`,false);
