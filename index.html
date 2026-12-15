@@ -414,7 +414,7 @@ let OV={};try{OV=JSON.parse(localStorage.getItem('nominaOV')||'{}')}catch(e){}
 NIV.forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;$('nivel').appendChild(o)});$('nivel').value='9';
 const IDS=['mes','txt','dpa','sim','cur','vac','vmed','aext','anac','otros','imc','elh','func','nivel','trien','flex','pagas','extra','fx','rev','rec','grupo','senior','realb','irpf','espv'];
 function save(){try{const o={};IDS.forEach(i=>o[i]=$(i).value);localStorage.setItem('nomina3',JSON.stringify(o))}catch(e){}}
-function load(){try{const o=JSON.parse(localStorage.getItem('nomina3')||'{}');IDS.forEach(i=>{if(o[i]!=null)$(i).value=o[i]});if(!['n','e','c','g'].includes($('extra').value))$('extra').value='n'}catch(e){}}
+function load(){try{const o=JSON.parse(localStorage.getItem('nomina3')||'{}');IDS.forEach(i=>{if(o[i]!=null)$(i).value=o[i]});if(!['auto','n','e','c','g'].includes($('extra').value)||localStorage.getItem('nominaV')!=='4')$('extra').value='auto';localStorage.setItem('nominaV','4')}catch(e){}}
 load();
 if(!$('mes').value||$('mes').value<'2026-01'){const d=new Date();d.setMonth(d.getMonth()+1);$('mes').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
 
